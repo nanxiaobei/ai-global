@@ -27,7 +27,7 @@ Edit one file, sync to all your AI tools. Works both **System Mode** & **Project
 | [Devin Desktop](https://devin.ai/desktop)             | `devin`       |     ✓     |   ✓   |          |   ✓    |
 | [Cline](https://cline.bot/)                           | `cline`       |     ✓     |   ✓   |          |   ✓    |
 | [Blackbox AI](https://www.blackbox.ai/)               | `blackbox`    |           |       |          |   ✓    |
-| [Goose](https://block.github.io/goose/)               | `goose`       |     ✓     |       |          |   ✓    |
+| [Goose](https://goose-docs.ai/)                       | `goose`       |     ✓     |       |          |   ✓    |
 | [OpenClaw](https://openclaw.ai/)                      | `openclaw`    |     ✓     |       |          |   ✓    |
 | [Command Code](https://commandcode.ai/)               | `commandcode` |     ✓     |       |          |   ✓    |
 | [Kilo Code](https://kilo.ai/)                         | `kilocode`    |     ✓     |   ✓   |    ✓     |   ✓    |
