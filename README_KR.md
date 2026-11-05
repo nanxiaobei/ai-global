@@ -6,9 +6,7 @@
 
 **AI 프로그래밍 어시스턴트 통합 설정 관리 도구입니다.**
 
-하나의 파일을 편집하여 모든 AI 도구에 동기화하세요.
-
-**시스템 모드**와 **프로젝트 모드**를 모두 지원합니다.
+하나의 파일만 편집하면 모든 AI 도구에 동기화됩니다. **시스템 모드**와 **프로젝트 모드**를 모두 지원합니다.
 
 ## 지원되는 도구
 
@@ -72,7 +70,7 @@ ai-global
 1. 현재 디렉토리 컨텍스트를 감지합니다 (시스템 또는 프로젝트)
 2. 설치된 AI 도구를 스캔합니다
 3. 원본 설정을 `.ai-global/backups`에 백업합니다
-4. 감지된 도구의 `AGENTS.md` `skills` `rules` `commands`를 `.ai-global` 공유 설정으로 병합합니다
+4. 감지된 도구의 `AGENTS.md` `skills` `rules` `commands`를 `.ai-global` 공유 설정으로 병합합니다 (복원 가능)
 5. 각 도구에서 `.ai-global` 공유 설정으로 심볼릭 링크를 생성합니다
 
 ### 컨텍스트
@@ -88,7 +86,7 @@ ai-global status            # 심볼릭 링크 상태 표시
 ai-global list              # 지원되는 도구 목록 표시
 ai-global backups           # 사용 가능한 백업 목록 표시
 ai-global unlink <key>      # 특정 도구의 원본 설정 복원
-ai-global unlink all        # 모든 도구 복원
+ai-global unlink all        # 모든 도구의 원본 설정 복원
 ai-global add <user/repo>   # GitHub 에서 skills 추가
 ai-global upgrade           # 최신 버전으로 업그레이드
 ai-global uninstall         # 완전히 제거
@@ -105,7 +103,7 @@ ai-global add user/repo
 ai-global add https://github.com/user/repo
 ```
 
-Skills은 당신의 `.ai-global/skills`에 추가되며, 모든 도구에 자동으로 공유됩니다 (심볼릭 링크 때문).
+Skills는 `.ai-global/skills`에 추가되며, 심볼릭 링크를 통해 각 도구에 자동으로 공유됩니다.
 
 ## 작동 원리
 
@@ -119,12 +117,7 @@ Skills은 당신의 `.ai-global/skills`에 추가되며, 모든 도구에 자동
 ├── commands/        <- 시스템 공유 commands
 └── backups/         <- 원본 도구 설정의 백업
 
-~/.claude/
-├── CLAUDE.md -> ~/.ai-global/AGENTS.md        (심볼릭 링크)
-├── skills/   -> ~/.ai-global/skills/          (심볼릭 링크)
-└── commands/ -> ~/.ai-global/commands/        (심볼릭 링크)
-
-~/.cursor/
+~/.codex/
 ├── AGENTS.md -> ~/.ai-global/AGENTS.md        (심볼릭 링크)
 └── skills/   -> ~/.ai-global/skills/          (심볼릭 링크)
 
@@ -141,7 +134,7 @@ my-project/
 │   ├── rules/           <- 프로젝트 공유 rules
 │   ├── commands/        <- 프로젝트 공유 commands
 │   └── backups/         <- 원본 도구 설정의 백업
-└── .cursor/
+└── .codex/
     ├── AGENTS.md -> ../.ai-global/AGENTS.md   (심볼릭 링크)
     └── skills/   -> ../.ai-global/skills/     (심볼릭 링크)
 
@@ -163,7 +156,7 @@ my-project/
 - Claude는 skills: `typescript/`, `python/`
 - 결과 `.ai-global/skills`: `react/`, `typescript/`, `python/`
 
-**마지막 파일이 우선** (나중 도구가 이전 도구와 동일한 파일명을 덮어쓰니다).
+**마지막 파일이 우선** (나중 도구가 이전 도구의 동일한 파일명을 덮어씁니다).
 
 ## 제거
 

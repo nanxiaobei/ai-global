@@ -6,9 +6,7 @@
 
 **AI 程式設計助手統一設定管理器。**
 
-編輯一個檔案，同步到所有 AI 工具。
-
-同時支援**系統模式**和**專案模式**。
+編輯一個檔案，同步到所有 AI 工具。同時支援**系統模式**與**專案模式**。
 
 ## 支援的工具
 
@@ -72,7 +70,7 @@ ai-global
 1. 偵測當前目錄上下文（系統或專案）
 2. 掃描已安裝的 AI 工具
 3. 備份原始設定到 `.ai-global/backups`
-4. 將偵測到的工具的 `AGENTS.md` `skills` `rules` `commands` 合併到 `.ai-global` 共享設定
+4. 將偵測到的工具的 `AGENTS.md` `skills` `rules` `commands` 合併到 `.ai-global` 共享設定（可還原）
 5. 建立從各工具到 `.ai-global` 共享設定的符號連結
 
 ### 上下文
@@ -88,7 +86,7 @@ ai-global status            # 顯示符號連結狀態
 ai-global list              # 列出支援的工具
 ai-global backups           # 列出可用的備份
 ai-global unlink <key>      # 還原某個工具的原始設定
-ai-global unlink all        # 還原所有工具
+ai-global unlink all        # 還原所有工具的原始設定
 ai-global add <user/repo>   # 從 GitHub 新增 skills
 ai-global upgrade           # 升級到最新版本
 ai-global uninstall         # 完整移除 ai-global
@@ -119,12 +117,7 @@ Skills 將被新增到你的 `.ai-global/skills`，並自動共享到每個工�
 ├── commands/        <- 系統共享 commands
 └── backups/         <- 原始工具設定的備份
 
-~/.claude/
-├── CLAUDE.md -> ~/.ai-global/AGENTS.md        (符號連結)
-├── skills/   -> ~/.ai-global/skills/          (符號連結)
-└── commands/ -> ~/.ai-global/commands/        (符號連結)
-
-~/.cursor/
+~/.codex/
 ├── AGENTS.md -> ~/.ai-global/AGENTS.md        (符號連結)
 └── skills/   -> ~/.ai-global/skills/          (符號連結)
 
@@ -141,7 +134,7 @@ my-project/
 │   ├── rules/           <- 專案共享 rules
 │   ├── commands/        <- 專案共享 commands
 │   └── backups/         <- 原始工具設定的備份
-└── .cursor/
+└── .codex/
     ├── AGENTS.md -> ../.ai-global/AGENTS.md   (符號連結)
     └── skills/   -> ../.ai-global/skills/     (符號連結)
 

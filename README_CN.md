@@ -6,9 +6,7 @@
 
 **AI 编程工具统一配置管理器。**
 
-编辑一个文件，同步到所有 AI 工具。
-
-同时支持**系统模式**和**项目模式**。
+编辑一个文件，同步到所有 AI 工具。同时支持**系统模式**和**项目模式**。
 
 ## 支持的工具
 
@@ -72,7 +70,7 @@ ai-global
 1. 检测当前目录上下文（系统或项目）
 2. 扫描已安装的 AI 工具
 3. 备份原始配置到 `.ai-global/backups`
-4. 将检测到的工具的 `AGENTS.md` `skills` `rules` `commands` 合并到 `.ai-global` 共享配置
+4. 将检测到的工具的 `AGENTS.md` `skills` `rules` `commands` 合并到 `.ai-global` 共享配置（可恢复）
 5. 创建从各工具到 `.ai-global` 共享配置的软链
 
 ### 上下文
@@ -88,7 +86,7 @@ ai-global status            # 显示软链状态
 ai-global list              # 列出支持的工具
 ai-global backups           # 列出可用的备份
 ai-global unlink <key>      # 恢复某个工具的原始配置
-ai-global unlink all        # 恢复所有工具
+ai-global unlink all        # 恢复所有工具的原始配置
 ai-global add <user/repo>   # 从 GitHub 添加 skills
 ai-global upgrade           # 升级到最新版本
 ai-global uninstall         # 彻底移除 ai-global
@@ -119,12 +117,7 @@ Skills 将被添加到你的 `.ai-global/skills`，并自动共享到每个工�
 ├── commands/        <- 系统共享 commands
 └── backups/         <- 原始工具配置的备份
 
-~/.claude/
-├── CLAUDE.md -> ~/.ai-global/AGENTS.md        (软链)
-├── skills/   -> ~/.ai-global/skills/          (软链)
-└── commands/ -> ~/.ai-global/commands/        (软链)
-
-~/.cursor/
+~/.codex/
 ├── AGENTS.md -> ~/.ai-global/AGENTS.md        (软链)
 └── skills/   -> ~/.ai-global/skills/          (软链)
 
@@ -141,7 +134,7 @@ my-project/
 │   ├── rules/           <- 项目共享 rules
 │   ├── commands/        <- 项目共享 commands
 │   └── backups/         <- 原始工具配置的备份
-└── .cursor/
+└── .codex/
     ├── AGENTS.md -> ../.ai-global/AGENTS.md   (软链)
     └── skills/   -> ../.ai-global/skills/     (软链)
 

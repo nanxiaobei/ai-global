@@ -6,9 +6,7 @@
 
 **AI プログラミングアシスタント統合設定管理ツール。**
 
-1つのファイルを編集して、すべての AI ツールに同期します。
-
-**システムモード**と**プロジェクトモード**の両方に対応。
+1つのファイルを編集するだけで、すべての AI ツールに同期します。**システムモード**と**プロジェクトモード**の両方に対応しています。
 
 ## サポートされているツール
 
@@ -72,7 +70,7 @@ ai-global
 1. 現在のディレクトリコンテキストを検出（システムまたはプロジェクト）
 2. インストールされている AI ツールをスキャン
 3. 元の設定を `.ai-global/backups` にバックアップ
-4. 検出されたツールの `AGENTS.md` `skills` `rules` `commands` を `.ai-global` 共有設定にマージ
+4. 検出されたツールの `AGENTS.md` `skills` `rules` `commands` を `.ai-global` 共有設定にマージ（復元可能）
 5. 各ツールから `.ai-global` 共有設定へのシンボリックリンクを作成
 
 ### コンテキスト
@@ -88,7 +86,7 @@ ai-global status            # シンボリックリンク状態を表示
 ai-global list              # サポートされているツールを一覧表示
 ai-global backups           # 利用可能なバックアップを一覧表示
 ai-global unlink <key>      # ツールの元の設定を復元
-ai-global unlink all        # すべてのツールを復元
+ai-global unlink all        # すべてのツールの元の設定を復元
 ai-global add <user/repo>   # GitHub から skills を追加
 ai-global upgrade           # 最新バージョンにアップグレード
 ai-global uninstall         # 完全にアンインストール
@@ -119,12 +117,7 @@ Skills はあなたの `.ai-global/skills` に追加され、各ツールに自�
 ├── commands/        <- システム共有 commands
 └── backups/         <- 元のツール設定のバックアップ
 
-~/.claude/
-├── CLAUDE.md -> ~/.ai-global/AGENTS.md        (シンボリックリンク)
-├── skills/   -> ~/.ai-global/skills/          (シンボリックリンク)
-└── commands/ -> ~/.ai-global/commands/        (シンボリックリンク)
-
-~/.cursor/
+~/.codex/
 ├── AGENTS.md -> ~/.ai-global/AGENTS.md        (シンボリックリンク)
 └── skills/   -> ~/.ai-global/skills/          (シンボリックリンク)
 
@@ -141,7 +134,7 @@ my-project/
 │   ├── rules/           <- プロジェクト共有 rules
 │   ├── commands/        <- プロジェクト共有 commands
 │   └── backups/         <- 元のツール設定のバックアップ
-└── .cursor/
+└── .codex/
     ├── AGENTS.md -> ../.ai-global/AGENTS.md   (シンボリックリンク)
     └── skills/   -> ../.ai-global/skills/     (シンボリックリンク)
 
