@@ -133,6 +133,7 @@ ai-global -p add-skill <user/repo>
 | Copilot CLI | `.github/copilot-instructions.md`、`.github/instructions/`、`.github/prompts/` |
 | Antigravity CLI | `.gemini/GEMINI.md`、`.gemini/.agents/rules/` |
 | OpenCode | `.opencode/AGENTS.md`、`.opencode/commands/`、`.opencode/skills/`、`.opencode/agents/` |
+| Pi | `.pi/prompts/`、`.pi/skills/`（`AGENTS.md` 由 pi 從專案根目錄讀取，不另建） |
 
 ### 新增資源
 
@@ -252,6 +253,7 @@ anthropics/skills/pdf
 | Copilot CLI    | `copilot`     |     ✓     |       |          |   ✓    |   ✓    |
 | Antigravity CLI | `agy`        |     ✓     |       |          |   ✓    |        |
 | OpenCode       | `opencode`    |     ✓     |       |    ✓     |   ✓    |   ✓    |
+| Pi             | `pi`          |     ✓     |       |    ✓     |   ✓    |        |
 
 ## 解除安裝
 

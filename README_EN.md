@@ -133,6 +133,7 @@ Project mode has its own tool directory mapping to avoid applying the global con
 | Copilot CLI | `.github/copilot-instructions.md`, `.github/instructions/`, `.github/prompts/` |
 | Antigravity CLI | `.gemini/GEMINI.md`, `.gemini/.agents/rules/` |
 | OpenCode | `.opencode/AGENTS.md`, `.opencode/commands/`, `.opencode/skills/`, `.opencode/agents/` |
+| Pi | `.pi/prompts/`, `.pi/skills/` (pi reads `AGENTS.md` from the project root directly) |
 
 ### Add resources
 
@@ -238,6 +239,7 @@ When you run `ai-global`, it merges items from all tools by filename:
 | Copilot CLI    | `copilot`     |     ✓     |       |          |   ✓    |   ✓    |
 | Antigravity CLI | `agy`        |     ✓     |       |          |   ✓    |        |
 | OpenCode       | `opencode`    |     ✓     |       |    ✓     |   ✓    |   ✓    |
+| Pi             | `pi`          |     ✓     |       |    ✓     |   ✓    |        |
 
 ## Uninstall
 
