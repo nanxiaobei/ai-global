@@ -18,6 +18,7 @@ declare -a KNOWN_PATTERNS=(
   ".copilot|copilot|Copilot CLI|copilot-instructions.md|.|.|skills|agents|\\033[38;5;45m"
   ".gemini|agy|Antigravity CLI|GEMINI.md|.|.|config/skills|.|\\033[38;5;214m"
   ".config/opencode|opencode|OpenCode|AGENTS.md|.|commands|skills|agents|\\033[38;5;225m"
+  ".pi/agent|pi|Pi|AGENTS.md|.|prompts|skills|.|\\033[38;5;141m"
 )
 
 # 專案模式使用的 AI 工具設定模式
@@ -28,6 +29,7 @@ declare -a PROJECT_KNOWN_PATTERNS=(
   ".github|copilot|Copilot CLI|copilot-instructions.md|instructions|prompts|skills|agents|\\033[38;5;45m"
   ".gemini|agy|Antigravity CLI|GEMINI.md|.agents/rules|.|.|.|\\033[38;5;214m"
   ".opencode|opencode|OpenCode|AGENTS.md|.|commands|skills|agents|\\033[38;5;225m"
+  ".pi|pi|Pi|.|.|prompts|skills|.|\\033[38;5;141m"
 )
 
 # 已停用工具仍放在這裡，供 unlink/relink 清理既有 symlink。
